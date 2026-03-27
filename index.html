@@ -7,7 +7,7 @@
 <style>
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: #f0f2f5;
+  background: #8fb2e7;
   margin: 0;
 }
 
@@ -76,9 +76,14 @@ li {
   border-radius: 5px;
 }
 
-canvas {
+canvas { 
   max-width: 100%;
+       
 }
+
+
+
+
 </style>
 </head>
 
@@ -86,7 +91,7 @@ canvas {
 
 <div class="container">
 
-<h1>💰 Financeiro PRO</h1>
+<h1>💰 Gestão financeira Pessoal 💰</h1>
 
 <div class="card flex">
   <div>Saldo<br><b id="saldo">0</b></div>
@@ -99,11 +104,17 @@ canvas {
   <input type="text" id="desc" placeholder="Descrição">
   <input type="number" id="valor" placeholder="Valor">
   <input type="date" id="data">
+  <input type="file" id="arquivo" accept="image/*,application/pdf">
   <select id="categoria">
     <option>Alimentação</option>
     <option>Transporte</option>
     <option>Lazer</option>
-    <option>Salário</option>
+    <option>Receita</option>
+    <option>cartão de credito</option>
+    <option>Faculdade</option>
+    <option>Emergencia</option>
+    <option>Agua </option>
+    <option>Luz</option>
     <option>Outros</option>
   </select>
   <select id="tipo">
@@ -219,10 +230,57 @@ function desenharGrafico(lista) {
   }
 }
 
+
+
+function add() {
+  const desc = document.getElementById("desc").value;
+  const valor = parseFloat(document.getElementById("valor").value);
+  const data = document.getElementById("data").value;
+  const categoria = document.getElementById("categoria").value;
+  const tipo = document.getElementById("tipo").value;
+  const arquivoInput = document.getElementById("arquivo");
+
+  if (!desc || !valor || !data) {
+    alert("Preencha tudo!");
+    return;
+  }
+
+  const arquivo = arquivoInput.files[0];
+
+  if (arquivo) {
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      salvarTransacao(e.target.result);
+    };
+
+    reader.readAsDataURL(arquivo);
+  } else {
+    salvarTransacao(null);
+  }
+
+  function salvarTransacao(arquivoBase64) {
+    dados.push({
+      desc,
+      valor,
+      data,
+      categoria,
+      tipo,
+      arquivo: arquivoBase64
+    });
+
+    salvar();
+    atualizar();
+    document.getElementById("form")?.reset();
+  }
+}
+
 document.getElementById("filtroMes").addEventListener("change", atualizar);
 document.getElementById("busca").addEventListener("input", atualizar);
 
 atualizar();
+
+
 </script>
 
 </body>
